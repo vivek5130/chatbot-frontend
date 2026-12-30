@@ -51,6 +51,8 @@ export const deleteEvalCase = (id:string) => request<void>(`/evaluations/cases/$
 export interface GoldenCase { id:string; question:string; expected_answer:string; required_facts:string[]; forbidden_facts:string[]; expected_abstained:boolean; expected_document_slug:string|null; expected_relevant_chunk_ids?:string[]; }
 export const getDefaultDataset = () => request<{version:string;cases:GoldenCase[]}>("/evaluations/default-dataset");
 export const runEvaluation = (cases:GoldenCase[]) => request<EvalReport>("/evaluations/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cases})});
+/** Create the controlled assignment failure from the latest successful ten-case run. */
+export const simulateKnownFailure = () => request<EvalReport>("/evaluations/simulate-known-failure",{method:"POST"});
 /** Fetch one document's source text and indexed chunks. */
 export const getDocument = (id:string) => request<DocumentDetail>(`/documents/${id}`);
 /** Save a new source version and rebuild its chunks and vectors. */

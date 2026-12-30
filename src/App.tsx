@@ -64,7 +64,7 @@ export default function App() {
   return <div className="app-shell">
     <Sidebar onNewChat={() => { startNewChat(); navigateTab("chat"); }} activeTab={tab} onTabChange={navigateTab} />
     <main className="main-panel">
-      <header className="topbar"><div className="mobile-brand">I<span>IntelliChat</span></div><div className="topbar-context"><span className="status-dot" /> AI Assistant <span className="context-divider">/</span> <span>Company handbook</span></div><div className="topbar-actions"><button className="icon-button" aria-label="Keyboard shortcuts"><Command size={17} /></button><button className="icon-button" aria-label="Help"><CircleHelp size={18} /></button><div className="avatar">JD</div></div></header>
+      <header className="topbar"><div className="mobile-brand">I<span>IntelliChat</span></div><div className="topbar-context"><span className="status-dot" /> AI Assistant <span className="context-divider"></span> </div><div className="topbar-actions"><button className="icon-button" aria-label="Keyboard shortcuts"><Command size={17} /></button><button className="icon-button" aria-label="Help"><CircleHelp size={18} /></button><div className="avatar">JD</div></div></header>
       {tab === "documents" ? <DocumentsView /> : tab === "dashboard" ? <DashboardView /> : tab === "evaluations" ? <EvaluationsView /> : <><div className={`conversation-area ${messages.length ? "has-messages" : ""}`}>
         {messages.length === 0 ? <WelcomePanel onPrompt={(prompt) => void submitMessage(prompt)} /> : <MessageList messages={messages} pending={pending} bottomRef={bottomRef} />}
       </div>
