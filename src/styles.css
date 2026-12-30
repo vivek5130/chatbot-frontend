@@ -457,3 +457,10 @@ html, body, #root { min-height: 100%; }
   background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--page) 88%, transparent) 20%, var(--page) 52%);
   padding-top: 22px;
 }
+
+.eval-workbench .eval-section-head { margin-top: 0; }
+.eval-section-head h1 { margin: 0; color: var(--ink); font-size: clamp(1.6rem, 3vw, 2rem); }
+.eval-section-head h1 small { color: var(--muted); font-size: .65em; }
+.eval-workbench .eval-runbar { position: static; padding: 12px; gap: 10px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 16px; }
+.eval-workbench .eval-runbar .eval-actions { flex-direction: row; flex-wrap: wrap; }
+.eval-workbench .golden-list { padding-bottom: 16px; }
