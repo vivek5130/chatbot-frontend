@@ -87,7 +87,7 @@ export default function App() {
 
   return <div className="app-shell">
     <Sidebar onNewChat={() => { startNewChat(); navigateTab("chat"); }} activeTab={tab} onTabChange={navigateTab} />
-    <main className="main-panel" onScroll={(event) => setTopbarScrolled(event.currentTarget.scrollTop > 6)}>
+    <main className={tab === "chat" ? "main-panel chat-panel" : "main-panel"} onScroll={(event) => setTopbarScrolled(event.currentTarget.scrollTop > 6)}>
       <header className={`topbar ${topbarScrolled ? "scrolled" : ""}`}>
         <div className="workspace-heading">
           <span className="workspace-symbol" aria-hidden="true">
@@ -102,11 +102,11 @@ export default function App() {
       <nav className="mobile-nav" aria-label="Main navigation">
         {mobileTabs.map(({ id, label, icon: Icon }) => <button type="button" key={id} className={tab === id ? "active" : ""} aria-current={tab === id ? "page" : undefined} onClick={() => navigateTab(id)}><Icon size={18} /><span>{label}</span></button>)}
       </nav>
-      {tab === "documents" ? <DocumentsView /> : tab === "dashboard" ? <DashboardView /> : tab === "evaluations" ? <EvaluationsView /> : <><div className={`conversation-area ${messages.length ? "has-messages" : ""}`}>
+      {tab === "documents" ? <DocumentsView /> : tab === "dashboard" ? <DashboardView /> : tab === "evaluations" ? <EvaluationsView /> : <><div onScroll={(event) => setTopbarScrolled(event.currentTarget.scrollTop > 6)} className={`conversation-area ${messages.length ? "has-messages" : ""}`}>
         {messages.length === 0 ? <WelcomePanel onPrompt={(prompt) => void submitMessage(prompt)} /> : <MessageList messages={messages} pending={pending} bottomRef={bottomRef} />}
       </div>
       {error && <div className="error-banner" role="alert"><strong>Message wasn’t sent.</strong> {error}<button onClick={() => void submitMessage(messages.at(-1)?.content ?? draft)}>Try again</button></div>}
-      <div className={`bottom-area ${messages.length ? "chat-active" : ""}`}><div className="composer-shell"><div className="compose-label"><span><Sparkles size={16} /> Ask IntelliChat</span></div><Composer value={draft} disabled={pending} onChange={setDraft} onSubmit={() => void submitMessage()} /></div></div></>}
+      <div className="bottom-area"><div className="composer-shell"><div className="compose-label"><span><Sparkles size={16} /> Ask IntelliChat</span></div><Composer value={draft} disabled={pending} onChange={setDraft} onSubmit={() => void submitMessage()} /></div></div></>}
     </main>
   </div>;
 }

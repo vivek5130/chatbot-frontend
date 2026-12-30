@@ -11,8 +11,7 @@ const prompts = [
 export function WelcomePanel({ onPrompt }: { onPrompt: (prompt: string) => void }) {
   return (
     <section className="welcome">
-      <div className="welcome-icon"><span>✳</span></div>
-      <h1>Good questions<br />deserve <em>clear answers.</em></h1>
+      <h1>Good questions deserve <em>clear answers.</em></h1>
       <p>Ask IntelliChat about company policies and get answers grounded in your handbook.</p>
       <div className="prompt-grid" aria-label="Suggested questions">
         {prompts.map(({ icon: Icon, category, label }) => (
