@@ -33,6 +33,13 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 /** Fetch the indexed document inventory. */
 export const listDocuments = () => request<DocumentItem[]>("/documents");
+export function setDocumentActivity(id: string, active: boolean) {
+  return request<{ status: string }>(`/documents/${id}/activity`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ active }),
+  });
+}
 /** Upload a text document; the server chunks and embeds it. */
 export function uploadDocument(file: File) { const form = new FormData(); form.append("file", file); return request<DocumentItem>("/documents", { method: "POST", body: form }); }
 /** Remove one document and its indexed chunks. */

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { FileText, LoaderCircle, Pencil, Plus, Save, ShieldAlert, Trash2, X } from "lucide-react";
-import { deleteDocument, getDocument, listDocuments, updateDocument, uploadDocument } from "../lib/chatApi";
+import { deleteDocument, getDocument, listDocuments, setDocumentActivity, updateDocument, uploadDocument } from "../lib/chatApi";
 import type { DocumentDetail, DocumentItem, SecurityFinding } from "../types/chat";
 
 /** Manage the documents available to policy search. */
@@ -40,6 +40,22 @@ export function DocumentsView() {
     } finally {
       setBusy(false);
       setActivity("");
+    }
+  }
+
+  async function toggleActivity(document: DocumentItem) {
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const active = document.status !== "published";
+      const { status } = await setDocumentActivity(document.id, active);
+      setItems(current => current.map(item => item.id === document.id ? { ...item, status } : item));
+      setNotice(`${document.title} is now ${active ? "included in" : "excluded from"} searches for new answers.`);
+    } catch (caught) {
+      setError((caught as Error).message);
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -115,9 +131,12 @@ export function DocumentsView() {
             <div className="document-row">
               <div className="document-icon"><FileText size={20} /></div>
               <div className="document-info"><strong>{document.title}</strong><span>{document.chunks} searchable {document.chunks === 1 ? "section" : "sections"}</span></div>
-              {document.security_findings?.length
-                ? <span className="doc-security-state"><ShieldAlert size={16} /> Review text</span>
-                : <span className="doc-state"><i /> Ready</span>}
+              <label className="document-activity" title="Include this document in searches for new answers">
+                <input type="checkbox" role="switch" aria-label={`Use ${document.title} for answers`}
+                  checked={document.status === "published"} disabled={busy || openingId !== null}
+                  onChange={() => void toggleActivity(document)} />
+                {document.status === "published" ? "Active" : "Inactive"}
+              </label>
               <button className="icon-button" aria-label={openingId === document.id ? `Loading ${document.title}` : `View or edit ${document.title}`} title={openingId === document.id ? "Loading document" : "View or edit"} disabled={busy || openingId !== null} onClick={() => void open(document)}>{openingId === document.id ? <LoaderCircle size={18} className="loading-spinner" /> : <Pencil size={18} />}</button>
               <button className="icon-button danger" aria-label={`Remove ${document.title}`} title="Remove document" disabled={busy || openingId !== null} onClick={() => void remove(document)}><Trash2 size={18} /></button>
             </div>
