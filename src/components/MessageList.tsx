@@ -15,7 +15,7 @@ export function MessageList({ messages, pending, bottomRef }: MessageListProps) 
     {messages.map((message) => <div className={`message-row ${message.role}`} key={message.id}>
       <div className={`message-avatar ${message.role}`}>{message.role === "assistant" ? <Bot size={17} /> : <UserRound size={17} />}</div>
       <div className="message-body">
-        <div className="message-author">{message.role === "assistant" ? "AI Assistant" : "You"}{message.durationMs !== undefined && <span className="response-time"> · total response {(message.durationMs / 1000).toFixed(1)}s · Gemini {( (message.llmDurationMs ?? 0) / 1000).toFixed(1)}s</span>}</div>
+        <div className="message-author">{message.role === "assistant" ? "IntelliChat" : "You"}{message.durationMs !== undefined && <span className="response-time" title={`Total response: ${message.durationMs} ms · Gemini: ${message.llmDurationMs ?? 0} ms`}> · answered in {(message.durationMs / 1000).toFixed(1)}s</span>}</div>
         <div className="message-text">{message.content}</div>
         {message.role === "assistant" && message.stageTimingsMs && <details className="timing-details"><summary>Where the time went</summary><div className="timing-list">{Object.entries(message.stageTimingsMs).map(([stage,ms])=><div key={stage}><span>{stage.replaceAll("_"," ")}</span><b>{ms} ms</b></div>)}</div></details>}
         {message.responseKind === "policy_unavailable" && <div className="abstain-note"><CircleAlert size={14} /> This policy question was not answered from the available documents.</div>}
@@ -23,7 +23,7 @@ export function MessageList({ messages, pending, bottomRef }: MessageListProps) 
         {message.role === "assistant" && <CitationList citations={message.citations ?? []} />}
       </div>
     </div>)}
-    {pending && <div className="message-row assistant"><div className="message-avatar assistant"><Bot size={17} /></div><div className="message-body"><div className="message-author">AI Assistant</div><div className="typing"><span /><span /><span /><span className="typing-label"><Sparkles size={13} /> Checking policy sources</span></div></div></div>}
+    {pending && <div className="message-row assistant"><div className="message-avatar assistant"><Bot size={17} /></div><div className="message-body"><div className="message-author">IntelliChat</div><div className="typing"><span /><span /><span /><span className="typing-label"><Sparkles size={13} /> Checking policy sources</span></div></div></div>}
     <div ref={bottomRef} />
   </div>;
 }

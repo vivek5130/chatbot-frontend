@@ -1,4 +1,4 @@
-import { BarChart3, FileText, MessageSquarePlus, ShieldCheck, ClipboardCheck } from "lucide-react";
+import { BarChart3, ClipboardCheck, FileText, MessageSquare, Plus } from "lucide-react";
 import type { AppTab } from "../types/chat";
 
 interface SidebarProps {
@@ -7,23 +7,28 @@ interface SidebarProps {
   onTabChange: (tab: AppTab) => void;
 }
 
-/** Navigation and compact product context for the single-session chat UI. */
+const navItems = [
+  { id: "chat", label: "Chat", icon: MessageSquare },
+  { id: "documents", label: "Documents", icon: FileText },
+  { id: "dashboard", label: "Usage overview", icon: BarChart3 },
+  { id: "evaluations", label: "Evaluations", icon: ClipboardCheck },
+] as const;
+
+/** Main workspace navigation for desktop layouts. */
 export function Sidebar({ onNewChat, activeTab, onTabChange }: SidebarProps) {
   return (
     <aside className="sidebar">
-      <div className="brand"><div className="brand-mark">I</div><span>IntelliChat<span className="brand-dot">.</span></span></div>
-      <button className="new-chat" onClick={onNewChat}><MessageSquarePlus size={17} /> New conversation</button>
-      <div className="sidebar-label"></div>
-      <button className={`nav-item ${activeTab === "chat" ? "active" : ""}`} onClick={() => onTabChange("chat")}><MessageSquarePlus size={16} /> Chat</button>
-      <button className={`nav-item ${activeTab === "documents" ? "active" : ""}`} onClick={() => onTabChange("documents")}><FileText size={16} /> Documents</button>
-      <button className={`nav-item ${activeTab === "dashboard" ? "active" : ""}`} onClick={() => onTabChange("dashboard")}><BarChart3 size={16} /> Dashboard</button>
-      <button className={`nav-item ${activeTab === "evaluations" ? "active" : ""}`} onClick={() => onTabChange("evaluations")}><ClipboardCheck size={16} /> Evaluations</button>
-      <div className="sidebar-bottom">
-        <div className="sidebar-label">KNOWLEDGE BASE</div>
-        <div className="knowledge-card"><FileText size={17} /><div><strong></strong><span>Approved policy source</span></div></div>
-        <div className="privacy-note"><ShieldCheck size={16} /><span>Answers are grounded in company documents.</span></div>
-      </div>
-      <div className="profile"><div className="avatar small">JD</div><div><strong>Jordan Davis</strong><span>Team member</span></div><span className="profile-menu">···</span></div>
+      <a className="brand" href="/" onClick={(event) => { event.preventDefault(); onTabChange("chat"); }} aria-label="IntelliChat home">
+        <span className="brand-mark">I</span><span>IntelliChat</span>
+      </a>
+      <button className="new-chat" type="button" onClick={onNewChat}><Plus size={18} /> New chat</button>
+      <nav className="sidebar-nav" aria-label="Main navigation">
+        {navItems.map(({ id, label, icon: Icon }) => (
+          <button key={id} type="button" className={`nav-item ${activeTab === id ? "active" : ""}`} aria-current={activeTab === id ? "page" : undefined} onClick={() => onTabChange(id)}>
+            <Icon size={19} /><span>{label}</span>
+          </button>
+        ))}
+      </nav>
     </aside>
   );
 }
